@@ -21,8 +21,31 @@ const projekte = [
     logo: '/images/nodesentinel-logo.svg',
     logoAlt: 'NodeSentinel',
     beschreibung:
-      'NodeSentinel ist ein selbst gehostetes, vollständig in Go geschriebenes Monitoring-Dashboard für Linux-Hosts und Homelabs. Es zeigt CPU, RAM, Temperaturen, Docker-Container, UFW- und Fail2Ban-Status mit 30 Tagen Verlauf. Dashboard und Agent laufen ohne Python-Laufzeit; Daten werden weiterhin lokal in SQLite gespeichert.',
+      'NodeSentinel ist ein selbst gehostetes Monitoring-Dashboard für Linux-Hosts und Homelabs. Es überwacht Systemmetriken, Docker-Container, ausgewählte Host-Prozesse, Sicherheitsereignisse und die Erreichbarkeit von Diensten. Verläufe, Benachrichtigungen und Backups helfen beim Betrieb; optional ermöglicht OIDC die Anmeldung mit rollenbasierten Serverzuweisungen. Dashboard und Agent basieren auf Go, die Daten bleiben lokal.',
+    // Neueste Releases zuerst pflegen; angezeigt werden höchstens drei.
     releases: [
+      {
+        version: 'v2.4.5',
+        titel: 'Nutzerverwaltung und Verlauf',
+        punkte: [
+          'Optionale OIDC-Anmeldung mit Administratorrollen und gezielten Serverzuweisungen; die lokale Passwortanmeldung bleibt als Administratorzugang erhalten.',
+          'Verlaufskacheln lassen sich pro Nutzer ein- und ausblenden. Die Messwerttabelle entfällt; Diagrammdruck und CSV-Export bleiben verfügbar.',
+          'Die separate Erreichbarkeitsmeldung wurde übersichtlicher gestaltet.',
+          'Pull-Request-CI prüft Go, Browser und Multi-Architektur-Builds für Dashboard und Agent.',
+        ],
+        hinweis: '',
+      },
+      {
+        version: 'v2.4.4',
+        titel: 'Monitoring und Wiederherstellung',
+        punkte: [
+          'Individuelle Temperaturalarme und Erholungsschwellen für einzelne Sensoren ergänzt.',
+          'Ausgewählte Host-Prozesse werden einschließlich CPU, Speicher, Status und Verlauf überwacht.',
+          'Automatische Backups und validierte Wiederherstellung sowie tägliche Erreichbarkeitsberichte ergänzt.',
+          'Prüfungen lassen sich pausieren; Verlaufsansichten, CSV-Export und Browser-Tests wurden erweitert.',
+        ],
+        hinweis: '',
+      },
       {
         version: 'v2.4.3',
         titel: 'Dashboard-Design',
@@ -32,27 +55,6 @@ const projekte = [
           'Die Symboldateien sind im Docker-Image enthalten.',
         ],
         hinweis: 'Bei nativen Installationen das Dashboard-Binary zusammen mit frontend/index.html und frontend/icons/ aktualisieren. Bestehende Verknüpfungen müssen möglicherweise neu erstellt werden.',
-      },
-      {
-        version: 'v2.4.2',
-        titel: 'Fehlerbehebung',
-        punkte: [
-          'Docker-Container-Benachrichtigungen verarbeiten Nanosekunden-Zeitstempel jetzt ohne Präzisionsverlust.',
-          'Start-/Stopp-Ereignisse werden damit wieder korrekt an konfigurierte Anbieter versendet.',
-          'Regressionstest für reale Docker-Event-Zeitstempel ergänzt.',
-        ],
-        hinweis: '',
-      },
-      {
-        version: 'v2.4.1',
-        titel: '',
-        punkte: [
-          'WebSocket-Push: Agenten verbinden sich ausgehend und verschlüsselt mit dem Dashboard und senden regelmäßig Messwerte.',
-          'Weniger Berechtigungen: Docker-Socket, Host-Dateisystem und Journal sind standardmäßig nicht eingebunden. Zusätzliche Datenquellen lassen sich bei Bedarf aktivieren.',
-          'Gehärteter Dienst: Das systemd-Beispiel nutzt einen separaten Benutzer und zusätzliche Schutzmaßnahmen.',
-          'Wiederverbindung: Agenten verbinden sich nach einem Ausfall automatisch erneut. Ereignisse werden nach Möglichkeit aus lokalen Quellen nachgeholt.',
-        ],
-        hinweis: '',
       },
     ],
     bild: '/images/dashboard.png',
@@ -124,7 +126,7 @@ const projekte = [
             <>
               <h4>Die letzten Releases</h4>
               <div class="releases">
-                {p.releases.map((release) => (
+                {p.releases.slice(0, 3).map((release) => (
                   <section class="release">
                     <h5>{release.version}{release.titel && ` – ${release.titel}`}</h5>
                     <ul>
