@@ -25,6 +25,16 @@ const projekte = [
     // Neueste Releases zuerst pflegen; angezeigt werden höchstens drei.
     releases: [
       {
+        version: 'v2.4.6',
+        titel: 'Sicherheitsupdate für OIDC',
+        punkte: [
+          'Die indirekte OIDC-Abhängigkeit go-jose wurde aktualisiert und behebt vier gemeldete Sicherheitslücken.',
+          'RSA-Schlüssel über 4096 Bit werden beim Einlesen von JWKs standardmäßig nicht mehr akzeptiert.',
+          'Die Sicherheitskorrektur wird nach dem Update des Dashboards wirksam.',
+        ],
+        hinweis: '',
+      },
+      {
         version: 'v2.4.5',
         titel: 'Nutzerverwaltung und Verlauf',
         punkte: [
@@ -45,16 +55,6 @@ const projekte = [
           'Prüfungen lassen sich pausieren; Verlaufsansichten, CSV-Export und Browser-Tests wurden erweitert.',
         ],
         hinweis: '',
-      },
-      {
-        version: 'v2.4.3',
-        titel: 'Dashboard-Design',
-        punkte: [
-          'Das Dashboard und die Anmeldeseite zeigen das neue NodeSentinel-Logo.',
-          'Browser-Favicons und Symbole für Desktop- und iPhone-Homebildschirm-Verknüpfungen ergänzt.',
-          'Die Symboldateien sind im Docker-Image enthalten.',
-        ],
-        hinweis: 'Bei nativen Installationen das Dashboard-Binary zusammen mit frontend/index.html und frontend/icons/ aktualisieren. Bestehende Verknüpfungen müssen möglicherweise neu erstellt werden.',
       },
     ],
     bild: '/images/dashboard.png',
