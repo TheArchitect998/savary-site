@@ -25,6 +25,17 @@ const projekte = [
     // Neueste Releases zuerst pflegen; angezeigt werden höchstens drei.
     releases: [
       {
+        version: 'v2.4.7',
+        titel: 'Lokale Konten, OIDC und Fail2Ban',
+        punkte: [
+          'Lokale Konten mit Benutzername, Passwort, Rollen und Serverzuweisungen ergänzt; Neueinsteiger müssen ihr Erstpasswort ändern.',
+          'Der Hauptadministrator kann eine verifizierte OIDC-E-Mail-Adresse hinterlegen und sich über OIDC anmelden.',
+          'Fail2Ban-Meldungen enthalten Host, Jail und IP-Adresse; optional lassen sich Logdateien auswerten.',
+          'Das Dashboard ist als installierbare Web-App verfügbar. Tests decken Konten, Passwortwechsel, OIDC, Fail2Ban und Release-Informationen ab.',
+        ],
+        hinweis: '',
+      },
+      {
         version: 'v2.4.6',
         titel: 'Sicherheitsupdate für OIDC',
         punkte: [
