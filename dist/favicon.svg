@@ -1,5 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#4f9cf9"/>
-  <text x="32" y="43" font-family="sans-serif" font-size="32"
-        font-weight="700" fill="#0f1115" text-anchor="middle">PS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="118 118 164 164" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E1116"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C2455A"/>
+      <stop offset="100%" stop-color="#7E1F2E"/>
+    </linearGradient>
+    <linearGradient id="letters" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8EDF4"/>
+      <stop offset="100%" stop-color="#9AA7B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g transform="translate(200,200)">
+    <rect x="-80" y="-80" width="160" height="160" rx="38" fill="none" stroke="url(#accent)" stroke-width="4"/>
+    <text x="-21" y="30" text-anchor="middle" font-size="82" font-weight="300" fill="url(#letters)">P</text>
+    <text x="28" y="30" text-anchor="middle" font-size="82" font-weight="300" fill="url(#letters)">S</text>
+    <rect x="52" y="12" width="12" height="22" fill="#C2455A"/>
+  </g>
 </svg>
